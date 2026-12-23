@@ -272,6 +272,7 @@ public static class Tests
             (Samples.Mcd503(), "доверенность", "5.03"),
             (Samples.Mcd503(peredov: true), "доверенность", "5.03"),
             (Samples.SimplifiedUpd(), "передаточный", "5.01"),
+            (Samples.CommerceMl(), "CommerceML", "2.08"),
         };
         foreach (var (xml, typePart, ver) in cases)
         {
@@ -545,6 +546,34 @@ public static class Tests
         Eq(d502.DisplayVersion, "5.02", "МЧД 5.02 версия");
     }
 
+    private static void TestCommerceMlContent()
+    {
+        var doc = Load(Samples.CommerceMl());
+        RequireSuccess(doc);
+        Eq(doc.DisplayVersion, "2.08", "CommerceML версия");
+        Contains(doc.DisplayType, "CommerceML", "CommerceML тип");
+        var t = FormText(doc.Form!);
+        foreach (var s in new[]
+        {
+            "СЧ-1С-100", "22.12.2026", "Реализация товаров", "Продавец", "Российский рубль",
+            "doc-001", "15 000,00", "31.12.2026", "22.12.2026T11:59:41", "2.08",
+            "ООО «Ромашка»", "7701234567", "770101001", "127000, г. Москва, ул. Ленина, д. 1",
+            "Город: Москва", "Телефон: +7 (495) 123-45-67", "Генеральный директор, Иванов Иван Иванович",
+            "счёт 40702810400000012345", "банк ПАО «Банк Пример»", "БИК 044525000",
+            "счёт 40702810900000054321", "банк ПАО «Банк Второй»", "корр. счёт 30101810500000000000",
+            "АО «Лютик и партнёры»", "7809876543", "Покупатель",
+            "НДС", "ставка 20%", "2 500,00", "учтено в сумме: Да",
+            "Обслуживание программного продукта", "ч (код 356, полное: час)", "3", "5 000,00",
+            "Пятнадцать тысяч рублей",
+        })
+        {
+            Contains(t, s, "CommerceML");
+        }
+        // Все известные поля CommerceML показаны в форме — «прочих элементов» нет.
+        Assert(doc.Form!.ExtraItems.Count == 0, "CommerceML: неожиданные прочие элементы: " +
+            string.Join("; ", doc.Form.ExtraItems.Select(r => r.Label + "=" + r.Value)));
+    }
+
     // ======================= Полнота отображения (ничего не теряется) =======================
 
     private static void TestUnknownFieldsShown()
@@ -753,6 +782,7 @@ public static class Tests
         T("Акт сверки взаимных расчётов 5.01", TestAktSverkiContent);
         T("Счёт на оплату 5.01", TestSchetContent);
         T("МЧД 5.01/5.02/5.03 (доверенность и передоверие)", TestMcdContent);
+        T("Документ 1С CommerceML 2.08: реквизиты, контрагенты, товары, налоги, подписанты", TestCommerceMlContent);
         T("Неизвестные поля и атрибуты не теряются (показываются в «прочих элементах»)", TestUnknownFieldsShown);
         T("Денежные суммы в форме: форматирование и сохранение точности", TestMoneyFormattingInForm);
         T("Большая таблица: многостраничный макет, повтор заголовков, PDF", TestLayoutAndPdf);

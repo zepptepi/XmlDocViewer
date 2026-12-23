@@ -16,6 +16,7 @@ public static class DocumentDetector
         new AktSverkiFormat(),
         new SchetFormat(),
         new McdFormat(),
+        new CommerceMlFormat(),
     };
 
     public static IReadOnlyList<IDocumentFormat> Formats => AllFormats;
@@ -218,6 +219,27 @@ public static class DocumentDetector
                 Root = root,
                 Document = root,
                 Handler = FormatOf<UpdFormat>(),
+            };
+        }
+
+        // 4. Документы 1С в формате CommerceML 2.x (корневой элемент <КоммерческаяИнформация>).
+        if (root.Name == "КоммерческаяИнформация"
+            && root.Namespace == "urn:1C.ru:commerceml_2"
+            && root.Child("Документ") != null)
+        {
+            var ver = root.Attr("ВерсияСхемы")?.Trim();
+            if (string.IsNullOrEmpty(ver)) ver = null;
+            return new DocumentIdentity
+            {
+                RootName = root.Name,
+                RootKey = "CommerceML:КоммерческаяИнформация",
+                Version = ver,
+                Knd = null,
+                Function = null,
+                FormatName = "Документ 1С (CommerceML)",
+                Root = root,
+                Document = root.Child("Документ"),
+                Handler = FormatOf<CommerceMlFormat>(),
             };
         }
 

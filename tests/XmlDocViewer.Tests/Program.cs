@@ -45,7 +45,7 @@ public static class Program
                 ("kschf502.xml", Samples.Kschf502()), ("ukd501.xml", Samples.Ukd501()), ("torg12.xml", Samples.Torg12()), ("aktrab.xml", Samples.AktRab()),
                 ("aktsverki.xml", Samples.AktSverkiOtp()), ("schet.xml", Samples.Schet()), ("mcd501.xml", Samples.Mcd501()), ("mcd503.xml", Samples.Mcd503()),
                 ("mcd503_peredov.xml", Samples.Mcd503(peredov: true)), ("buyer.xml", Samples.BuyerResponse997()), ("mcd002.xml", Samples.Mcd002()),
-                ("simplified.xml", Samples.SimplifiedUpd()), ("bad.xml", Samples.MalformedXml()), ("updbig.xml", Samples.UpdBig(120)),
+                ("simplified.xml", Samples.SimplifiedUpd()), ("commerceml.xml", Samples.CommerceMl()), ("bad.xml", Samples.MalformedXml()), ("updbig.xml", Samples.UpdBig(120)),
             };
             foreach (var (name, xml) in map)
             {
@@ -96,6 +96,7 @@ public static class Program
         ["torg12"] = () => Samples.Torg12(), ["aktrab"] = () => Samples.AktRab(), ["aktsverki"] = () => Samples.AktSverkiOtp(), ["schet"] = () => Samples.Schet(),
         ["mcd501"] = () => Samples.Mcd501(), ["mcd503"] = () => Samples.Mcd503(), ["mcd503p"] = () => Samples.Mcd503(true), ["simplified"] = () => Samples.SimplifiedUpd(),
         ["buyer"] = () => Samples.BuyerResponse997(), ["mcd002"] = () => Samples.Mcd002(), ["updbig"] = () => Samples.UpdBig(120), ["updscf"] = () => Samples.Upd503(false),
+        ["commerceml"] = () => Samples.CommerceMl(),
         ["unknown"] = () => Samples.UnknownXml(), ["notxml"] = () => Samples.NotXml(), ["ukd"] = () => Samples.Ukd501(),
         ["upd503unk"] = () => Samples.Upd503().Replace("ОКПО=\"12345678\" КодОПФ=\"12300\"", "ОКПО=\"12345678\" КодОПФ=\"12300\" НеизвАтр=\"значение-участника-555\""),
     };

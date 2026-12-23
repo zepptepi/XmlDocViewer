@@ -11,7 +11,7 @@
     <RootNamespace>XmlDocViewer.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>XmlDocViewer</Product>
     <AssemblyTitle>Просмотр электронных документов XML</AssemblyTitle>
     <Description>Просмотр электронных бухгалтерских документов в формате XML в печатной форме</Description>
