@@ -1,305 +1,313 @@
-# XmlDocViewer — просмотр электронных бухгалтерских документов XML
+**English** | [Русский](README.ru.md)
 
-Настольное приложение для Windows 10/11 (x64) для просмотра XML-документов, выгружаемых из 1С и систем
-электронного документооборота, в привычной бухгалтерской печатной форме (а не в виде дерева XML).
-Работает полностью автономно, без сети, телеметрии и сторонних сред исполнения.
+# XmlDocViewer — viewer for Russian electronic accounting XML documents
 
-![Главное окно XmlDocViewer с синтетическим УПД 5.03](docs/screenshots/main-window-upd503.png)
+A desktop application for Windows 10/11 (x64) that displays XML documents exported from 1C and electronic
+document interchange (EDI) systems in a familiar printable accounting form instead of a raw XML tree.
+It runs fully offline, with no network access, telemetry, or third-party runtimes.
 
-> **Важно.** Печатное представление формируется по данным XML и **не является проверкой электронной
-> подписи, подлинности или юридической значимости документа**. Приложение не проверяет файлы подписи
-> (`.sig`, `.sgn`, `.p7s`) и не отображает сведения из них. Это предупреждение выводится в каждой форме.
+![XmlDocViewer main window with a synthetic UPD 5.03 document](docs/screenshots/main-window-upd503.png)
+
+> **Important.** The printable representation is generated from the XML data and **is not a verification of the
+> electronic signature, authenticity, or legal validity of the document**. The application does not verify
+> signature files (`.sig`, `.sgn`, `.p7s`) and does not display any information from them. This warning is shown
+> on every form.
 
 ---
 
-## 1. Возможности
+## 1. Features
 
-- Открытие XML через диалог выбора, перетаскиванием в окно, из командной строки и через контекстное
-  меню Windows / ассоциацию файлов (регистрация в HKCU, без прав администратора).
-- Автоматическое определение типа и версии документа по структуре и атрибутам (ВерсФорм, КНД, Функция,
-  ВерсияСхемы для CommerceML).
-- Две вкладки: **«Документ»** (печатная форма) и **«Исходный XML»** (декодированный исходный текст).
-- Масштабирование: уменьшить / увеличить / «По ширине» (Ctrl+−, Ctrl+ +, Ctrl+0).
-- Печать (системный диалог печати WPF, выбор принтера, диапазон страниц). Формат A4, книжная ориентация.
-- Сохранение в PDF (встроенный экспорт, шрифты Times New Roman / Arial внедряются в PDF).
-- Копирование всего текста документа (кнопка или Ctrl+C на вкладке «Документ»).
-- Кодировки: UTF-8 (с BOM и без), UTF-16 LE/BE, Windows-1251. Определение — по BOM и XML-декларации.
-- Многостраничные документы и большие таблицы: автоматическая разбивка, повтор заголовка таблицы на
-  каждой странице, нумерация «Стр. N из M», переносы длинных заголовков граф.
-- Понятные сообщения при повреждённых, неподдерживаемых и неизвестных файлах; исходный текст всё равно
-  доступен на вкладке «Исходный XML».
-- Исходные файлы открываются только для чтения и никогда не изменяются.
-- Неизвестные поля и атрибуты XML не отбрасываются: они попадают в разделы
-  «Дополнительные сведения, содержащиеся в документе» и «Прочие элементы файла».
+- Open XML files via a file dialog, drag and drop, the command line, or the Windows context menu / file
+  association (registered under HKCU, no administrator rights required).
+- Automatic detection of document type and version by structure and attributes (`ВерсФорм`, `КНД`, `Функция`,
+  and `ВерсияСхемы` for CommerceML).
+- Two tabs: **Document** (printable form; Russian UI: «Документ») and **Source XML** (decoded source text;
+  «Исходный XML»).
+- Zoom: zoom out / zoom in / fit to width (Ctrl+−, Ctrl+ +, Ctrl+0).
+- Printing (WPF system print dialog, printer selection, page range). A4, portrait orientation.
+- Save to PDF (built-in export; Times New Roman / Arial fonts are embedded in the PDF).
+- Copy the entire document text (button or Ctrl+C on the Document tab).
+- Encodings: UTF-8 (with and without BOM), UTF-16 LE/BE, Windows-1251. Detection is based on the BOM and the
+  XML declaration.
+- Multi-page documents and large tables: automatic pagination, table headers repeated on every page,
+  "Page N of M" numbering, and wrapping of long column headers.
+- Clear messages for corrupted, unsupported, and unknown files; the source text is still available on the
+  Source XML tab.
+- Source files are opened read-only and are never modified.
+- Unknown XML elements and attributes are not discarded: they are shown in the
+  "Additional information contained in the document" and "Other file elements" sections.
 
-## 2. Системные требования
+## 2. System requirements
 
-- **ОС:** Windows 10 или Windows 11, 64-разрядная (x64).
-- **Среда исполнения:** для готовой автономной сборки установка .NET не требуется — среда исполнения
-  .NET 10, WPF и библиотеки упакованы в поставку. Для сборки из исходников нужен .NET SDK 10
-  (проверено на 10.0.405; среда исполнения тестов — 10.0.16).
-- **Шрифты:** системные Times New Roman и Arial (входят в Windows; используются для показа, печати и PDF).
-- **Права:** обычные права пользователя; права администратора не требуются.
-- **Сеть:** не требуется, приложение не обращается к сети.
+- **OS:** Windows 10 or Windows 11, 64-bit (x64).
+- **Runtime:** the ready-to-use self-contained build requires no .NET installation — the .NET 10 runtime, WPF,
+  and libraries are bundled. Building from source requires .NET SDK 10 (tested with 10.0.405; test runtime
+  10.0.16).
+- **Fonts:** system Times New Roman and Arial (included with Windows; used for display, printing, and PDF).
+- **Privileges:** standard user rights; administrator rights are not required.
+- **Network:** not required; the application does not access the network.
 
-## 3. Состав репозитория
+## 3. Repository layout
 
-| Путь | Назначение |
-|------|------------|
-| `src/XmlDocViewer.Core` | Ядро (net10.0): безопасный XML-парсер, определение форматов, обработчики форматов, модель печатной формы, макет, экспорт PDF. |
-| `src/XmlDocViewer.App` | WPF-приложение (net10.0-windows, x64): интерфейс, печать, PDF, ассоциация файлов. |
-| `tests/XmlDocViewer.Tests` | Консольный набор тестов (без сторонних тест-фреймворков) и генератор синтетических документов. |
-| `tests/results.txt` | Протокол последнего запуска тестов. |
-| `samples/` | 18 синтетических примеров XML (все данные вымышлены): 16 поддерживаемых документов и 2 примера неподдерживаемых форматов/версий (`buyer.xml`, `mcd002.xml`). |
-| `tools/make-icon.ps1` | Скрипт пересоздания значка `app.ico`. |
-| `docs/screenshots/` | Синтетические скриншоты интерфейса (УПД 5.03 и документ 1С CommerceML) для README. |
-| `docs/licenses/` | Тексты лицензий и уведомлений сторонних компонентов (.NET Runtime). |
-| `LICENSE` | Лицензия MIT для собственного кода проекта. |
-| `THIRD-PARTY-NOTICES.md` | Уведомления о сторонних компонентах и их лицензиях. |
-| `SECURITY.md` | Политика безопасности и порядок приватного сообщения об уязвимостях. |
-| `CHANGELOG.md` | История изменений. |
-| `AGENTS.md` | Краткая карта проекта для разработчиков и ИИ-агентов: архитектура, форматы, сборка, правила. |
+| Path | Purpose |
+|------|---------|
+| `src/XmlDocViewer.Core` | Core library (net10.0): secure XML parser, format detection, format handlers, print form model, layout, PDF export. |
+| `src/XmlDocViewer.App` | WPF application (net10.0-windows, x64): UI, printing, PDF, file association. |
+| `tests/XmlDocViewer.Tests` | Console test suite (no third-party test frameworks) and synthetic document generator. |
+| `tests/results.txt` | Report of the latest test run. |
+| `samples/` | 18 synthetic XML samples (all data is fictional): 16 supported documents and 2 examples of unsupported formats/versions (`buyer.xml`, `mcd002.xml`). |
+| `tools/make-icon.ps1` | Script that regenerates the `app.ico` icon. |
+| `docs/screenshots/` | Synthetic UI screenshots (UPD 5.03 and a 1C CommerceML document) for the README. |
+| `docs/licenses/` | License texts and notices for third-party components (.NET Runtime). |
+| `LICENSE` | MIT license for the project's own code. |
+| `THIRD-PARTY-NOTICES.md` | Notices and licenses for third-party components. |
+| `SECURITY.md` | Security policy and private vulnerability reporting procedure (in Russian). |
+| `CHANGELOG.md` | Change history (in Russian). |
+| `AGENTS.md` | Brief project map for developers and AI agents: architecture, formats, build, rules (in Russian). |
+| `README.md` | English version of this README (this file). |
+| `README.ru.md` | Russian version of this README. |
 
-Готовые сборки (`dist/`) и результаты сборки (`bin/`, `obj/`) в репозиторий не входят — они создаются
-локально командами из раздела 6 и исключены в `.gitignore`. Там же исключены реальные документы,
-сканы, подписи, ключи и секреты.
+Build outputs (`dist/`) and intermediate build artifacts (`bin/`, `obj/`) are not tracked in the repository —
+they are created locally by the commands in section 6 and ignored by `.gitignore`. Real documents, scans,
+signatures, keys, and secrets are ignored there as well.
 
-## 4. Установка и использование
+## 4. Installation and usage
 
-Готовый портативный EXE опубликован в [Releases](https://github.com/zepptepi/XmlDocViewer/releases/tag/v1.1.0):
-файл `XmlDocViewer-1.1.0-win-x64-portable.exe` (~60 МБ), SHA-256
-`7E59417CA52D8DE038F02FE1D4EFB00690E822699D4C2C6B5A885A2B71AAB886` (также в `SHA256SUMS.txt`).
-EXE не подписан сертификатом Authenticode, поэтому при первом запуске SmartScreen может показать
-предупреждение «Неизвестный издатель» — сверьте SHA-256 и выберите «Подробнее → Выполнить в любом случае».
-Установка не требуется. Сборку можно сделать и самостоятельно из исходников (раздел 6).
+The ready-to-use portable EXE is published in [Releases](https://github.com/zepptepi/XmlDocViewer/releases/tag/v1.1.0):
+file `XmlDocViewer-1.1.0-win-x64-portable.exe` (~60 MB), SHA-256
+`7E59417CA52D8DE038F02FE1D4EFB00690E822699D4C2C6B5A885A2B71AAB886` (also in `SHA256SUMS.txt`).
+The EXE is not signed with an Authenticode certificate, so on first launch SmartScreen may show an
+"Unknown publisher" warning — verify the SHA-256 and choose "More info → Run anyway".
+No installation is required. You can also build the application yourself from source (section 6).
 
-1. Запустите `XmlDocViewer.exe` (портативный одиночный файл или из каталога `dist\XmlDocViewer-win-x64` после сборки).
-2. Откройте файл кнопкой **«Открыть»** (Ctrl+O), перетащите его в окно или передайте путь в командной строке.
-3. Вкладка **«Документ»** показывает печатную форму; **«Исходный XML»** — исходный текст.
-4. **«Печать»** (Ctrl+P) — системный диалог печати; **«Сохранить в PDF»** (Ctrl+S) — выбор места сохранения.
-5. Кнопка **«Открывать XML в XmlDocViewer»** регистрирует приложение для XML-файлов в профиле текущего
-   пользователя (HKCU, права администратора не нужны) и открывает раздел Windows «Приложения по умолчанию»,
-   где XmlDocViewer можно назначить обработчиком `.xml`. Повторное нажатие — отмена регистрации.
-   Регистрация не меняет существующее сопоставление `.xml` без действия пользователя.
+1. Run `XmlDocViewer.exe` (the portable single file, or the file in `dist\XmlDocViewer-win-x64` after building).
+2. Open a file with the **Open** button (Ctrl+O; Russian UI: «Открыть»), drag it into the window, or pass its
+   path on the command line.
+3. The **Document** tab shows the printable form; **Source XML** shows the source text.
+4. **Print** (Ctrl+P) opens the system print dialog; **Save to PDF** (Ctrl+S) lets you choose where to save.
+5. The **Open XML files in XmlDocViewer** button («Открывать XML в XmlDocViewer») registers the application
+   for XML files in the current user's profile (HKCU, no administrator rights required) and opens the Windows
+   "Default apps" settings, where XmlDocViewer can be assigned as the handler for `.xml`. Pressing the button
+   again unregisters it. Registration does not change the existing `.xml` association without user action.
 
-В строке состояния отображаются: имя файла, определённый тип документа, версия формата и число страниц.
+The status bar shows the file name, detected document type, format version, and page count.
+The user interface is currently available in Russian only.
 
-## 5. Поддерживаемые документы (фактически реализовано и протестировано)
+## 5. Supported documents (actually implemented and tested)
 
-| Документ | КНД | Формат (XSD ФНС) | Поддерживаемые версии (`ВерсФорм`) |
-|----------|-----|------------------|------------------------------------|
-| Универсальный передаточный документ / счёт-фактура (функции СЧФ, СЧФДОП, ДОП, СвРК, СвЗК) | 1115131 | `ON_NSCHFDOPPR_1_997_01_05_01_04`, `…_05_02_02`, `…_05_03_05` | 5.01, 5.02, 5.03 |
-| Упрощённый УПД/СФ: корневой элемент `<Документ>` с `<СвСчФакт …>` (без `<Файл>`) | — | структура 997_01 в упрощённом виде | 5.01 |
-| Корректировочный счёт-фактура (КСЧФ, функции КСЧФ, КСЧФДИС, ДИС) | 1115127 | `ON_KORSCHFDOPPR_1_996_01_05_02_01` | 5.01, 5.02 |
-| Универсальный корректировочный документ (УКД, функции КСЧФ, КСЧФДИС, ДИС, СвИСРК, СвИСЗК) | 1115133 | `ON_NKORSCHFDOPPR_1_996_03_05_01_06` | 5.01 |
-| Товарная накладная (ТОРГ-12) | 1175010 | `DP_TOVTORGPR_1_992_01_05_02_02` | 5.01, 5.02 |
-| Акт выполненных работ | 1175012 | `DP_REZRUISP_1_990_01_05_02_02` | 5.01, 5.02 |
-| Акт сверки взаимных расчётов (отправитель) | 1110332 | `ON_AKTSVEROTP_1_972_01_05_01_01` | 5.01 |
-| Акт сверки взаимных расчётов (ответ получателя) | 1110333 | `ON_AKTSVERPOL_1_972_02_05_01_01` | 5.01 |
-| Счёт на оплату | 1110379 | `ON_CHETOP_1_998_01_05_01_04` | 5.01 |
-| Машиночитаемая доверенность (МЧД, доверенность и передоверие) | 1110310 | `ON_DOVEL_1_885_00_05_01_01`, `…_05_02_01`, `…_05_03_01` | 5.01, 5.02, 5.03 |
-| Документ 1С CommerceML (корневой элемент `<КоммерческаяИнформация>`, `<Документ>`) | — | `urn:1C.ru:commerceml_2` (атрибут `ВерсияСхемы`) | 2.00–2.15 (проверено на 2.08) |
+| Document | КНД | Format (FNS XSD) | Supported versions (`ВерсФорм`) |
+|----------|-----|------------------|--------------------------------|
+| Universal Transfer Document / invoice (functions СЧФ, СЧФДОП, ДОП, СвРК, СвЗК) | 1115131 | `ON_NSCHFDOPPR_1_997_01_05_01_04`, `…_05_02_02`, `…_05_03_05` | 5.01, 5.02, 5.03 |
+| Simplified UPD / invoice: root element `<Документ>` with `<СвСчФакт …>` (no `<Файл>`) | — | simplified 997_01 structure | 5.01 |
+| Adjustment invoice (КСЧФ; functions КСЧФ, КСЧФДИС, ДИС) | 1115127 | `ON_KORSCHFDOPPR_1_996_01_05_02_01` | 5.01, 5.02 |
+| Universal Adjustment Document (УКД; functions КСЧФ, КСЧФДИС, ДИС, СвИСРК, СвИСЗК) | 1115133 | `ON_NKORSCHFDOPPR_1_996_03_05_01_06` | 5.01 |
+| Consignment note (ТОРГ-12) | 1175010 | `DP_TOVTORGPR_1_992_01_05_02_02` | 5.01, 5.02 |
+| Certificate of completed work | 1175012 | `DP_REZRUISP_1_990_01_05_02_02` | 5.01, 5.02 |
+| Reconciliation report (sender) | 1110332 | `ON_AKTSVEROTP_1_972_01_05_01_01` | 5.01 |
+| Reconciliation report (recipient's response) | 1110333 | `ON_AKTSVERPOL_1_972_02_05_01_01` | 5.01 |
+| Payment invoice | 1110379 | `ON_CHETOP_1_998_01_05_01_04` | 5.01 |
+| Machine-readable power of attorney (МЧД; power of attorney and sub-delegation) | 1110310 | `ON_DOVEL_1_885_00_05_01_01`, `…_05_02_01`, `…_05_03_01` | 5.01, 5.02, 5.03 |
+| 1C CommerceML document (root element `<КоммерческаяИнформация>`, `<Документ>`) | — | `urn:1C.ru:commerceml_2` (`ВерсияСхемы` attribute) | 2.00–2.15 (tested with 2.08) |
 
-Определение типа выполняется по корневому элементу, вложенным элементам (`СвСчФакт`, `СвКСчФ`, `ТаблАкт`,
-`СодСч`, `СвДов`/`Довер`/`Передов` и др.), атрибутам `ВерсФорм`, `КНД`, `Функция`. Для CommerceML тип
-определяется по корню `КоммерческаяИнформация` в пространстве имён `urn:1C.ru:commerceml_2`, наличию
-`<Документ>` и версии из `ВерсияСхемы`. Для неподдерживаемой версии или типа выводится явное сообщение
-(например, «Документ … версии формата 002 не поддерживается. Поддерживаемые версии: 5.01, 5.02, 5.03»),
-исходный XML остаётся доступным.
+The document type is detected from the root element, nested elements (`СвСчФакт`, `СвКСчФ`, `ТаблАкт`,
+`СодСч`, `СвДов`/`Довер`/`Передов`, etc.), and attributes (`ВерсФорм`, `КНД`, `Функция`). For CommerceML, the
+type is determined by the root `КоммерческаяИнформация` in the `urn:1C.ru:commerceml_2` namespace, the
+presence of `<Документ>`, and the version from `ВерсияСхемы`. For an unsupported version or type, a clear
+message is shown (for example, «Документ … версии формата 002 не поддерживается. Поддерживаемые версии:
+5.01, 5.02, 5.03»), and the source XML remains accessible.
 
-**Не поддерживаются (явно сообщается пользователю):** ответ покупателя на УПД (`ON_NSCHFDOPPOK_1_997_02…`,
-корневой признак `ИдИнфПрод`), ответ заказчика по акту (`DP_REZRUZAK_1_990_02…`), ответ покупателя по
-ТОРГ-12 (`DP_TOVTORGPOK…`), старый корректировочный ответ (`ON_KORSCHFDOPPOK_1_996_02…`), МЧД форматов
-b2b 002 (`ON_DOVBB_1_928_00_01_02_01`) и 003 (`ON_EMCHD_1_928_00_01_01_01`), версии форматов новее
-перечисленных (например УПД 5.04), а также любые иные XML-документы (в т. ч. «Акт о приёмке выполненных
-работ» по приказу 691, заказ-наряды, транспортные накладные и т. п.).
+**Not supported (the user is explicitly informed):** buyer's response to a UPD (`ON_NSCHFDOPPOK_1_997_02…`,
+root flag `ИдИнфПрод`), customer's response to a work act (`DP_REZRUZAK_1_990_02…`), buyer's response to a
+TORG-12 (`DP_TOVTORGPOK…`), the old adjustment response (`ON_KORSCHFDOPPOK_1_996_02…`), МЧД formats b2b 002
+(`ON_DOVBB_1_928_00_01_02_01`) and 003 (`ON_EMCHD_1_928_00_01_01_01`), versions newer than those listed
+(e.g. UPD 5.04), and any other XML documents (including the work acceptance act under Order No. 691, work
+orders, transport waybills, etc.).
 
-Пример печатной формы документа 1С (CommerceML) из синтетического `samples/commerceml.xml`:
+Example of the printable form of a 1C (CommerceML) document generated from the synthetic
+`samples/commerceml.xml`:
 
-![Главное окно XmlDocViewer с синтетическим документом 1С CommerceML 2.08](docs/screenshots/main-window-commerceml.png)
+![XmlDocViewer main window with a synthetic 1C CommerceML 2.08 document](docs/screenshots/main-window-commerceml.png)
 
-## 6. Сборка из исходников
+## 6. Building from source
 
-Требуется [.NET SDK 10](https://dotnet.microsoft.com/download) (использовалась версия 10.0.405), Windows x64.
-Команды выполняются в PowerShell из корня репозитория; `dotnet` должен быть доступен в `PATH`.
+Requires [.NET SDK 10](https://dotnet.microsoft.com/download) (tested with 10.0.405) and Windows x64.
+Commands are run in PowerShell from the repository root; `dotnet` must be available in `PATH`.
 
 ```powershell
-# сборка приложения
+# build the application
 dotnet build src\XmlDocViewer.App\XmlDocViewer.App.csproj -c Release
 
-# сборка и запуск тестов (отчёт пишется в tests\results.txt)
+# build and run the tests (the report is written to tests\results.txt)
 dotnet build tests\XmlDocViewer.Tests\XmlDocViewer.Tests.csproj -c Release
 dotnet run --project tests\XmlDocViewer.Tests\XmlDocViewer.Tests.csproj -c Release --no-build -- tests\results.txt
 
-# публикация автономной сборки Windows x64 (каталог с файлами)
+# publish a self-contained Windows x64 build (a folder with files)
 dotnet publish src\XmlDocViewer.App\XmlDocViewer.App.csproj -c Release -r win-x64 --self-contained true -o dist\XmlDocViewer-win-x64
 
-# публикация портативной сборки одним файлом XmlDocViewer.exe (без trimming)
+# publish a single-file portable build XmlDocViewer.exe (no trimming)
 dotnet publish src\XmlDocViewer.App\XmlDocViewer.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:PublishTrimmed=false -p:PublishReadyToRun=false -p:DebugType=none -o dist\XmlDocViewer-portable
 ```
 
-Портативная сборка — единственный файл `XmlDocViewer.exe` (~60 МБ): среда исполнения .NET 10, WPF, управляемые
-и нативные библиотеки, ресурсы и шрифтовые данные PDFsharp упакованы внутрь EXE. При запуске содержимое
-распаковывается во временный кэш .NET (каталог `%TEMP%\.net\XmlDocViewer`), рядом с EXE ничего не создаётся;
-EXE можно запускать из любого каталога, в т. ч. с носителя только для чтения. Trimming не используется
-(`PublishTrimmed=false`), поэтому поведение и функциональность идентичны основной сборке.
+The portable build is a single `XmlDocViewer.exe` file (~60 MB): the .NET 10 runtime, WPF, managed and native
+libraries, resources, and PDFsharp font data are packed inside the EXE. On startup, the contents are extracted
+to a temporary .NET cache (`%TEMP%\.net\XmlDocViewer`); nothing is created next to the EXE, and the EXE can be
+run from any directory, including read-only media. Trimming is not used (`PublishTrimmed=false`), so behavior
+and functionality are identical to the regular build.
 
-Дополнительно:
+Additionally:
 
-- Пересоздание синтетических примеров: `dotnet run --project tests\XmlDocViewer.Tests -c Release --no-build -- --write-samples samples`.
-- Пересоздание значка: `powershell -ExecutionPolicy Bypass -File tools\make-icon.ps1` (по умолчанию пишет
-  `src\XmlDocViewer.App\app.ico` относительно корня репозитория).
-- Скрытая самопроверка собранного приложения (загрузка → макет → отрисовка WPF → пагинатор печати → XPS →
-  PDF): `XmlDocViewer.exe --self-test <файл.xml> <файл.pdf>`; результат — в `<файл.pdf>.report.txt`, код
-  возврата 0 при успехе.
+- Regenerate the synthetic samples: `dotnet run --project tests\XmlDocViewer.Tests -c Release --no-build -- --write-samples samples`.
+- Regenerate the icon: `powershell -ExecutionPolicy Bypass -File tools\make-icon.ps1` (by default it writes
+  `src\XmlDocViewer.App\app.ico` relative to the repository root).
+- Hidden self-test of the built application (load → layout → WPF rendering → print paginator → XPS → PDF):
+  `XmlDocViewer.exe --self-test <file.xml> <file.pdf>`; the report is written to `<file.pdf>.report.txt`,
+  exit code 0 on success.
 
-## 7. Зависимости и лицензии
+## 7. Dependencies and licenses
 
-- Собственный код проекта распространяется по лицензии **MIT** (см. [`LICENSE`](LICENSE)).
-- Сторонние NuGet-пакеты (единственные сторонние зависимости, только в `XmlDocViewer.Core`; все — MIT,
-  уведомления и тексты лицензий — в [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)):
-  - **PDFsharp 6.2.4** — лицензия MIT, закреплена точная версия. Начиная с 6.5.0/7.x PDFsharp
-    распространяется под AGPL-3.0 (двойное лицензирование), поэтому эти версии не используются.
-  - **System.Security.Cryptography.Pkcs 8.0.2** — явное переопределение транзитивной зависимости 8.0.1 из
-    PDFsharp 6.2.4: в 8.0.1 известны уязвимости DoS (GHSA-2fmv-rv2c-59x7 / CVE-2026-70162 и
-    GHSA-846f-f764-76mx / CVE-2026-84008), исправленные в 8.0.2. Криптографическая функциональность
-    (подписи/шифрование PDF) приложением не используется.
-  - **Microsoft.Extensions.Logging.Abstractions 8.0.3** и **Microsoft.Extensions.DependencyInjection.Abstractions 8.0.2** —
-    транзитивные зависимости PDFsharp 6.2.4, MIT.
-  - По данным OSV на момент проверки известных уязвимостей перечисленных версий не числится.
-- Автономная сборка включает среду исполнения .NET 10 (лицензия Microsoft .NET Library); тексты
-  `LICENSE.txt` и `ThirdPartyNotices.txt` из состава .NET SDK сохранены в [`docs/licenses/dotnet/`](docs/licenses/dotnet/).
-- Тестовый проект сторонних пакетов не использует.
-- Системные шрифты Windows: Times New Roman (times.ttf/timesbd.ttf), Arial (arial.ttf/arialbd.ttf);
-  в репозиторий не входят.
-- Сторонний код репозитория `Masl0v/Viewerxml2html` не копировался и не подключался; библиотека
-  визуализации ФНС (`vislib`) не используется (требует Java и шаблоны XLSX; лицензия на переиспользование
-  не предоставлена) — XSD-схемы ФНС применялись только как справочник по структуре форматов.
+- The project's own code is distributed under the **MIT** license (see [`LICENSE`](LICENSE)).
+- Third-party NuGet packages (the only third-party dependencies, used only in `XmlDocViewer.Core`; all MIT;
+  notices and license texts are in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)):
+  - **PDFsharp 6.2.4** — MIT license, exact version pinned. Starting with 6.5.0/7.x, PDFsharp is distributed
+    under AGPL-3.0 (dual licensing), so those versions are not used.
+  - **System.Security.Cryptography.Pkcs 8.0.2** — explicit override of the transitive 8.0.1 dependency of
+    PDFsharp 6.2.4: 8.0.1 has known DoS vulnerabilities (GHSA-2fmv-rv2c-59x7 / CVE-2026-70162 and
+    GHSA-846f-f764-76mx / CVE-2026-84008) fixed in 8.0.2. The application does not use the cryptographic
+    functionality (PDF signing/encryption).
+  - **Microsoft.Extensions.Logging.Abstractions 8.0.3** and **Microsoft.Extensions.DependencyInjection.Abstractions 8.0.2** —
+    transitive dependencies of PDFsharp 6.2.4, MIT.
+  - According to OSV, at the time of checking none of the listed versions had known vulnerabilities.
+- The self-contained build includes the .NET 10 runtime (Microsoft .NET Library license); `LICENSE.txt` and
+  `ThirdPartyNotices.txt` from the .NET SDK are saved in [`docs/licenses/dotnet/`](docs/licenses/dotnet/).
+- The test project does not use any third-party packages.
+- Windows system fonts: Times New Roman (times.ttf/timesbd.ttf), Arial (arial.ttf/arialbd.ttf); they are not
+  included in the repository.
+- No code from the `Masl0v/Viewerxml2html` repository was copied or included; the FNS visualization library
+  (`vislib`) is not used (it requires Java and XLSX templates; no reuse license was provided) — FNS XSD
+  schemas were used only as a reference for format structure.
 
-## 8. Результаты тестирования
+## 8. Testing results
 
-Фактические результаты проверки при подготовке версии 1.1.0 (Windows 11 10.0.26300 x64, .NET SDK 10.0.405,
-среда исполнения 10.0.16, без прав администратора):
+Actual verification results for version 1.1.0 (Windows 11 10.0.26300 x64, .NET SDK 10.0.405, runtime 10.0.16,
+no administrator rights):
 
-- сборка `XmlDocViewer.App` в конфигурации Release — успешно, 0 предупреждений, 0 ошибок;
-- набор из 24 тестов (протокол — [`tests/results.txt`](tests/results.txt)): **24 из 24 успешно**;
-- самопроверка `--self-test` на всех 18 примерах `samples\*.xml`: 16 поддерживаемых документов — `RESULT: PASS`
-  (загрузка, макет, отрисовка WPF, сериализация страниц пагинатора печати в XPS, экспорт PDF); 2 примера
-  неподдерживаемых форматов (`buyer.xml`, `mcd002.xml`) — ожидаемый отказ загрузки с явным сообщением;
-- портативная сборка одним файлом `XmlDocViewer.exe`, скопированная в отдельный пустой каталог и запущенная
-  из него, — `RESULT: PASS` на всех 16 поддерживаемых примерах; рядом с EXE сопутствующие файлы не создаются.
+- Release build of `XmlDocViewer.App` — succeeded, 0 warnings, 0 errors;
+- 24-test suite (report: [`tests/results.txt`](tests/results.txt)): **24 of 24 passed**;
+- `--self-test` on all 18 samples in `samples\*.xml`: 16 supported documents — `RESULT: PASS` (loading, layout,
+  WPF rendering, XPS serialization of print paginator pages, PDF export); 2 unsupported samples (`buyer.xml`,
+  `mcd002.xml`) — expected load failure with a clear message;
+- portable single-file build `XmlDocViewer.exe`, copied to a separate empty directory and run from there —
+  `RESULT: PASS` on all 16 supported samples; no accompanying files are created next to the EXE.
 
-| № | Тест |
+| № | Test |
 |---|------|
-| 01 | Форматирование сумм и количеств (точность сохраняется, разделитель разрядов). |
-| 02 | Сумма прописью (рубли/копейки, единицы, нули). |
-| 03 | Кодировки UTF-8 (BOM и без), UTF-16 LE/BE, Windows-1251; отказ от неподдерживаемой. |
-| 04 | Запрет DTD, XXE (`file:///…`) и Billion Laughs — отказ с сообщением, внешние файлы не читаются. |
-| 05 | Повреждённый XML — понятное сообщение с позицией. |
-| 06 | Ограничения: глубина, размер, число элементов, пустой файл. |
-| 07 | Определение типа и версии всех поддерживаемых форматов/версий (включая CommerceML, передоверие МЧД и упрощённый УПД). |
-| 08 | Неподдерживаемые версии и форматы: явное сообщение и доступ к исходному XML. |
-| 09 | УПД 5.03 (СЧФДОП и СЧФ): реквизиты, товары, НДС 20/10 %, без НДС, акциз, прослеживаемость, КИЗ, госсистемы, подписанты, доп. сведения. |
-| 10 | УПД 5.01: реквизиты, товары, суммы, подписанты. |
-| 11 | Корректировочный счёт-фактура 5.02/5.01. |
+| 01 | Formatting of amounts and quantities (precision preserved, thousands separators). |
+| 02 | Amount in words (rubles/kopecks, units, zeros). |
+| 03 | Encodings UTF-8 (with and without BOM), UTF-16 LE/BE, Windows-1251; rejection of unsupported encodings. |
+| 04 | DTD, XXE (`file:///…`), and Billion Laughs are blocked — rejected with a message; external files are not read. |
+| 05 | Malformed XML — clear message with position. |
+| 06 | Limits: depth, size, number of elements, empty file. |
+| 07 | Detection of type and version for all supported formats/versions (including CommerceML, МЧД sub-delegation, and simplified UPD). |
+| 08 | Unsupported versions and formats: clear message and access to the source XML. |
+| 09 | UPD 5.03 (СЧФДОП and СЧФ): details, items, VAT 20/10 %, no VAT, excise, traceability, KIZ (item identification codes), government systems, signatories, additional information. |
+| 10 | UPD 5.01: details, items, totals, signatories. |
+| 11 | Adjustment invoice 5.02/5.01. |
 | 12 | УКД 5.01. |
-| 13 | Товарная накладная (ТОРГ-12) 5.02/5.01. |
-| 14 | Акт выполненных работ 5.02/5.01. |
-| 15 | Акт сверки взаимных расчётов 5.01. |
-| 16 | Счёт на оплату 5.01 (банк, товары, скидки, итоги, сумма прописью, подписанты). |
-| 17 | МЧД 5.01/5.02/5.03 (доверенность и передоверие). |
-| 18 | Документ 1С CommerceML 2.08: реквизиты, контрагенты, адреса, контакты, руководитель, расчётные счета, налоги, товары, подписанты. |
-| 19 | Неизвестные поля и атрибуты не теряются — показываются в «прочих элементах». |
-| 20 | Денежные суммы в форме: форматирование, сохранение точности. |
-| 21 | Большая таблица (120 строк): многостраничный макет, повтор заголовков, номера страниц, границы элементов, PDF (PDFsharp, число страниц совпадает, нет JavaScript/Launch/Encrypt). |
-| 22 | Одностраничный макет и текст для копирования. |
-| 23 | Исходный файл открывается только для чтения и не изменяется (хеш и время изменения). |
-| 24 | В Core нет ссылок на сетевые сборки. |
+| 13 | Consignment note (ТОРГ-12) 5.02/5.01. |
+| 14 | Certificate of completed work 5.02/5.01. |
+| 15 | Reconciliation report 5.01. |
+| 16 | Payment invoice 5.01 (bank details, items, discounts, totals, amount in words, signatories). |
+| 17 | МЧД 5.01/5.02/5.03 (power of attorney and sub-delegation). |
+| 18 | 1C CommerceML 2.08 document: details, counterparties, addresses, contacts, head, bank accounts, taxes, items, signatories. |
+| 19 | Unknown elements and attributes are not lost — shown under "other elements". |
+| 20 | Monetary amounts in the form: formatting, precision preserved. |
+| 21 | Large table (120 rows): multi-page layout, repeated headers, page numbers, element borders, PDF (PDFsharp, page count matches, no JavaScript/Launch/Encrypt). |
+| 22 | Single-page layout and copyable text. |
+| 23 | Source file is opened read-only and is not modified (hash and modification time). |
+| 24 | No references to network assemblies in Core. |
 
-### Проверка печати (без отправки на физический принтер)
+### Print verification (without sending to a physical printer)
 
-Печать проверялась **без отправки заданий принтеру**: страницы, которые пагинатор WPF передаёт в
-`PrintDialog.PrintDocument` / `XpsDocumentWriter`, сериализуются в XPS-документ (формат очереди печати), после
-чего проверяется, что каждая страница содержит графику и текст (`<Glyphs`/`<Path`) и имеет размер A4
-(793,71 × 1122,52 DIP), совпадающий с макетом. Для УПД 5.03 (3 страницы): `visual=DrawingVisual`,
-`glyphs=192`, `paths=34`, размер совпадает, содержимое есть на всех 3 страницах.
+Printing was verified **without sending any jobs to a printer**: pages passed by the WPF paginator to
+`PrintDialog.PrintDocument` / `XpsDocumentWriter` are serialized to an XPS document (the print queue format),
+after which each page is checked to contain graphics and text (`<Glyphs`/`<Path`) and to have A4 size
+(793.71 × 1122.52 DIP) matching the layout. For UPD 5.03 (3 pages): `visual=DrawingVisual`, `glyphs=192`,
+`paths=34`, the size matches, and content is present on all 3 pages.
 
-**Ошибка с пустыми листами при печати.** Ранее пагинатор возвращал экранный элемент `PageVisual`
-(`FrameworkElement`), содержимое которого вне окна не отрисовывалось (`OnRender` не вызывался), и в очередь
-уходили пустые страницы. Теперь для печати формируется `DrawingVisual` с немедленно созданным содержимым
-(`PageVisual.CreatePrintVisual`) — та же отрисовка, что и на экране, с масштабом 96/72 DIP. Исправление
-подтверждено на уровне сериализации страниц в XPS (содержимое присутствует на каждой странице).
-**Отправка задания на физический принтер не выполнялась**, поэтому результат на конкретном принтере/драйвере
-не подтверждён.
+**Empty-page printing bug.** Previously, the paginator returned the on-screen `PageVisual` element
+(`FrameworkElement`), whose content was not rendered outside the window (`OnRender` was not called), so blank
+pages were sent to the queue. Now printing uses a `DrawingVisual` with immediately created content
+(`PageVisual.CreatePrintVisual`) — the same drawing as on screen, scaled by 96/72 DIP. The fix is confirmed at
+the level of serializing pages to XPS (content is present on every page).
+**No print job was sent to a physical printer**, so the result on a specific printer/driver is not confirmed.
 
-### Проверка портативной сборки
+### Portable build verification
 
-Портативная сборка одним файлом `XmlDocViewer.exe` (~60 МБ) скопирована в отдельный пустой каталог без
-сопутствующих файлов и запускалась из него: `--self-test` по всем 16 поддерживаемым примерам документов
-(УПД 5.01/5.02/5.03, УКД, КСЧФ, ТОРГ-12, акт, акт сверки, счёт, МЧД, CommerceML, большой таблице, упрощённому УПД) дал
-`RESULT: PASS`, включая отрисовку страниц WPF, XPS-сериализацию и экспорт PDF; обычный запуск с путём к XML
-в командной строке открывает окно и документ. В каталоге рядом с EXE после запусков по-прежнему только
-`XmlDocViewer.exe` (распаковка идёт в `%TEMP%\.net\XmlDocViewer\<id>`). Примеры неподдерживаемых форматов
-(`buyer.xml`, `mcd002.xml`) и в портативной сборке дают ожидаемое сообщение об отказе.
+The single-file portable build `XmlDocViewer.exe` (~60 MB) was copied to a separate empty directory with no
+accompanying files and run from there: `--self-test` on all 16 supported document samples (UPD 5.01/5.02/5.03,
+УКД, КСЧФ, ТОРГ-12, work act, reconciliation report, payment invoice, МЧД, CommerceML, large table, simplified
+UPD) returned `RESULT: PASS`, including WPF page rendering, XPS serialization, and PDF export; a normal launch
+with an XML path on the command line opens the window and the document. After the runs, the directory next to
+the EXE still contains only `XmlDocViewer.exe` (extraction goes to `%TEMP%\.net\XmlDocViewer\<id>`). Unsupported
+samples (`buyer.xml`, `mcd002.xml`) produce the expected rejection message in the portable build as well.
 
-## 9. Безопасность
+## 9. Security
 
-- **Безопасный разбор XML** (`Xml/XmlLoader.cs`): файл читается только для чтения (`FileAccess.Read`,
-  `FileShare.Read`); `XmlReaderSettings`: `DtdProcessing.Prohibit`, `XmlResolver = null`,
-  `MaxCharactersFromEntities = 1024`; комментарии и инструкции обработки игнорируются. DOCTYPE, внутренние и
-  внешние сущности (XXE), «billion laughs» отвергаются до разбора с сообщением «DTD и внешние сущности
-  запрещены». XSLT, JavaScript, скрипты и любые внешние ресурсы не используются и не загружаются.
-- **Ограничения сложности** (`XmlLoadLimits`): размер файла 32 МБ, 24 млн символов документа, глубина
-  вложенности 32, 1,5 млн элементов, 128 атрибутов на элемент, длина значения атрибута 32 768 символов.
-  Превышение — понятное сообщение об ошибке.
-- **Кодировки**: UTF-8, UTF-16 LE/BE, Windows-1251; неподдерживаемые кодировки (UTF-32 и др.) отвергаются.
-- **Сеть и телеметрия отсутствуют**: в коде нет HTTP/сокетов/DNS/загрузки файлов, не используется
-  `Process.Start` для запуска внешних программ по данным XML (единственный вызов — открытие системной
-  страницы «Приложения по умолчанию» по нажатию кнопки пользователем). Сборка работает автономно.
-- **Журналирование**: приложение не ведёт журналов и не выводит содержимое документов в сообщения об
-  ошибках (только тип исключения / текст ошибки парсера без данных документа).
-- **Временные файлы**: при сохранении PDF данные пишутся во временный файл в папке назначения
-  (`.xmlviewer-<guid>.tmp`) и атомарно переименовываются; временный файл удаляется в `finally`.
-- **Реестр**: запись только в `HKEY_CURRENT_USER` (ассоциация файлов, `FileAssociation.cs`); права
-  администратора не требуются (манифест `asInvoker`). Приложение не отключает и не изменяет средства защиты
-  Windows.
-- **Защита от подмены содержимого**: значения выводятся через WPF `TextBlock`/`FormattedText` без
-  интерпретации разметки; PDF-экспорт создаёт новые документы без встраивания внешних объектов, без
-  JavaScript, Launch и шифрования. Шрифты берутся только из `%FONTS%` (Times New Roman, Arial).
-- **Проверенные уязвимости зависимостей**: PDFsharp 6.2.4 (MIT) — уязвимостей в OSV не найдено; транзитивная
-  `System.Security.Cryptography.Pkcs` обновлена с 8.0.1 до 8.0.2 (устранены GHSA-2fmv-rv2c-59x7 и
-  GHSA-846f-f764-76mx).
-- **Конфиденциальность**: приложение не отправляет документы во внешние сервисы; все примеры и скриншот
-  в репозитории синтетические.
-- **Сообщения об уязвимостях**: см. [`SECURITY.md`](SECURITY.md) — приватно через GitHub:
-  вкладка **Security** → **Report a vulnerability** (GitHub Private Vulnerability Reporting).
+- **Secure XML parsing** (`Xml/XmlLoader.cs`): the file is opened read-only (`FileAccess.Read`, `FileShare.Read`);
+  `XmlReaderSettings`: `DtdProcessing.Prohibit`, `XmlResolver = null`, `MaxCharactersFromEntities = 1024`;
+  comments and processing instructions are ignored. DOCTYPE, internal and external entities (XXE), and
+  "billion laughs" are rejected before parsing with the message «DTD и внешние сущности запрещены»
+  ("DTD and external entities are prohibited"). XSLT, JavaScript, scripts, and any external resources are not
+  used or loaded.
+- **Complexity limits** (`XmlLoadLimits`): file size 32 MB, 24 million document characters, nesting depth 32,
+  1.5 million elements, 128 attributes per element, attribute value length 32,768 characters. Exceeding a limit
+  produces a clear error message.
+- **Encodings**: UTF-8, UTF-16 LE/BE, Windows-1251; unsupported encodings (UTF-32, etc.) are rejected.
+- **No network or telemetry**: the code contains no HTTP/sockets/DNS/file downloads, and `Process.Start` is
+  not used to launch external programs based on XML data (the only call opens the system "Default apps" page
+  when the user clicks the button). The build runs offline.
+- **Logging**: the application keeps no logs and does not include document contents in error messages (only
+  the exception type / parser error text without document data).
+- **Temporary files**: when saving a PDF, data is written to a temporary file in the destination folder
+  (`.xmlviewer-<guid>.tmp`) and atomically renamed; the temporary file is deleted in `finally`.
+- **Registry**: writes only to `HKEY_CURRENT_USER` (file association, `FileAssociation.cs`); administrator
+  rights are not required (`asInvoker` manifest). The application does not disable or modify Windows security
+  features.
+- **Content spoofing protection**: values are rendered via WPF `TextBlock`/`FormattedText` without interpreting
+  markup; PDF export creates new documents without embedding external objects, without JavaScript, Launch
+  actions, or encryption. Fonts are loaded only from `%FONTS%` (Times New Roman, Arial).
+- **Dependency vulnerabilities checked**: PDFsharp 6.2.4 (MIT) — no vulnerabilities found in OSV; the
+  transitive `System.Security.Cryptography.Pkcs` was updated from 8.0.1 to 8.0.2 (fixes GHSA-2fmv-rv2c-59x7
+  and GHSA-846f-f764-76mx).
+- **Privacy**: the application does not send documents to external services; all samples and screenshots in
+  the repository are synthetic.
+- **Vulnerability reports**: see [`SECURITY.md`](SECURITY.md) — report privately via GitHub:
+  **Security** tab → **Report a vulnerability** (GitHub Private Vulnerability Reporting).
 
-## 10. Известные ограничения
+## 10. Known limitations
 
-- **Приложение не проверяет электронную подпись, подлинность и юридическую значимость документа** и не
-  отображает сведения из файла подписи (`.sig`); предусмотрен только просмотр содержимого XML.
-- Печатные формы — собственные, разработанные по официальным XSD-схемам ФНС; они не являются официальными
-  машиночитаемыми шаблонами визуализации ФНС и могут визуально отличаться от форм 1С/ФНС.
-- Печать на физическом принтере не проверялась (см. раздел 8); нестандартные драйверы могут требовать
-  уменьшения масштаба. Поля страницы рассчитаны на типичные непечатаемые поля принтера (не менее 8,5 мм).
-- Не поддерживаются: ответы покупателя/заказчика (997_02, 992_02, 990_02, 996_02, 996_04), МЧД форматов
-  002 и 003, версии форматов новее перечисленных в разделе 5, прочие типы документов. Для них выводится
-  сообщение и доступен исходный XML.
-- Вкладка «Исходный XML» показывает декодированный текст (без подсветки синтаксиса); очень большие файлы
-  отображаются как обычный текст.
-- PDF формируется в книжной ориентации A4, без закладок и тегов доступности; исходные шрифты —
-  Times New Roman и Arial (системные шрифты Windows).
-- Широкие таблицы (УКД/КСЧФ, 24 графы) печатаются мелким шрифтом; графы с длинными заголовками
-  переносятся по слогам.
-- «Дополнительные сведения о товарах» (прослеживаемость, КИЗ, характеристики и др.) выводятся отдельной
-  таблицей после основной.
-- Акт сверки ответа получателя отображается без сторон (участники в нём не указаны в XML).
-- Одновременно открывается один документ; поиск по тексту, редактирование и сравнение версий не
-  предусмотрены.
-- Зарегистрированная ассоциация действует для текущего пользователя; назначение обработчиком по умолчанию
-  выполняется пользователем в разделе Windows «Приложения по умолчанию».
+- **The application does not verify the electronic signature, authenticity, or legal validity of a document**
+  and does not display information from the signature file (`.sig`); only the XML content is displayed.
+- Printable forms are custom, designed from the official FNS XSD schemas; they are not official FNS
+  machine-readable visualization templates and may look different from 1C/FNS forms.
+- Printing on a physical printer has not been tested (see section 8); non-standard drivers may require
+  reducing the scale. Page margins are designed for typical printer non-printable margins (at least 8.5 mm).
+- Not supported: buyer/customer responses (997_02, 992_02, 990_02, 996_02, 996_04), МЧД formats 002 and 003,
+  format versions newer than those listed in section 5, and other document types. For these, a message is
+  shown and the source XML remains available.
+- The Source XML tab shows decoded text (no syntax highlighting); very large files are displayed as plain text.
+- PDF output is A4 portrait, without bookmarks or accessibility tags; source fonts are Times New Roman and
+  Arial (Windows system fonts).
+- Wide tables (УКД/КСЧФ, 24 columns) are printed in a small font; columns with long headers wrap at syllable
+  boundaries.
+- "Additional item information" (traceability, KIZ, characteristics, etc.) is shown in a separate table after
+  the main one.
+- The recipient's reconciliation report is shown without parties (the XML does not specify the participants).
+- One document can be open at a time; text search, editing, and version comparison are not provided.
+- The registered file association applies to the current user; assigning the app as the default handler is
+  done by the user in Windows "Default apps".
 
-## 11. Лицензия
+## 11. License
 
-Собственный код проекта распространяется по лицензии MIT — см. [`LICENSE`](LICENSE).
-Сведения о сторонних компонентах, их лицензиях и уведомлениях — в [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+The project's own code is distributed under the MIT License — see [`LICENSE`](LICENSE).
+Information about third-party components, their licenses, and notices is in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
